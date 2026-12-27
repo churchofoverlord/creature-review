@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta name="robots" content="noindex"><meta charset="utf-8">
+<title>Creature review</title>
+<meta name="claude:search" content="A page for giving feedback on the 73 creatures of a game. Choose a creature, watch a film of its movements or repeat one of them, look at its model, height, colours and attacks, then say whether it is good and write a note. Notes stay in your own browser, and one button copies them all as text to send. A list on the left, pictures in the middle, a notes box on the right, like an art review sheet.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141517);--ink:light-dark(#17191c,#eceae6);--dim:light-dark(#5a5f66,#a4a7ac);--line:light-dark(#d9dbde,#33363b);--soft:light-dark(#eff0f2,#212327);--acc:light-dark(#b01e2e,#ff8d86);--on:light-dark(#fff,#2a0508);--you:light-dark(#1f5f86,#6fb4dc);--hit:light-dark(#c9582b,#e07a48);--body:light-dark(#4d4639,#b9ae9c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "Alegreya Sans","Segoe UI",system-ui,sans-serif;overflow-x:clip;font-variant-numeric:lining-nums tabular-nums}
+button,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:6px;background:var(--soft);padding:0 14px;cursor:pointer;font-weight:500}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+a{color:var(--you);text-underline-offset:3px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;padding:12px 20px}
+h1{font-size:26px;line-height:1.05;margin:0;font-weight:800}
+#sum{color:var(--dim)}#save{margin-left:auto;color:var(--dim);font-size:15px}#save.bad{color:var(--acc);font-weight:700}
+#pick{display:flex;gap:8px;padding:0 20px 12px}#pick select{flex:1;min-height:44px;font-size:17px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:0 10px}
+nav{display:none}
+main{padding:0 20px 90px}
+h2{font-size:34px;line-height:1.05;margin:6px 0 4px;font-weight:800;overflow-wrap:anywhere}
+h3{font-size:22px;line-height:1.15;margin:34px 0 8px;font-weight:700}
+p{margin:4px 0;max-width:68ch}
+.dim{color:var(--dim)}
+#news{color:var(--acc);font-weight:700}
+#links{display:flex;flex-wrap:wrap;gap:4px 22px;margin:8px 0 14px}#links a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+#four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0 -20px}
+#four i{aspect-ratio:1;background-size:400% 100%;background-repeat:no-repeat}
+.pic{display:block;width:100%;padding:0;background:none;min-height:0;border-radius:0;overflow-x:auto;cursor:zoom-in}
+.pic img{display:block;width:100%;height:auto}
+.pic.big{cursor:zoom-out}.pic.big img{width:1500px;max-width:none}
+#height .pic{max-width:760px}video{display:block;width:100%;max-width:960px;aspect-ratio:16/9;background:#3a3d40;border-radius:6px;margin:8px 0}
+#moves{display:flex;flex-wrap:wrap;gap:6px;max-width:960px}#moves button{padding:0 12px;font-size:16px}#moves button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}
+#runs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}#bad summary{color:var(--ink)}
+#wm{padding:0;background:none;text-decoration:underline;text-underline-offset:3px;color:var(--acc);margin-bottom:10px}
+#att{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:0 34px}
+#att li{display:flex;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+#att h4{font-size:19px;line-height:1.15;margin:0 0 2px;font-weight:700}
+#att .way{color:var(--you)}
+#att .facts{display:flex;flex-wrap:wrap;gap:0 14px;font-size:16px}#att .facts b{font-weight:700}#att .heavy{color:var(--hit)}
+#att .size{font-size:15px;color:var(--dim)}
+#att button{min-height:44px;padding:0;background:none;text-decoration:underline;text-underline-offset:3px;color:var(--acc)}
+#att svg{width:118px;height:130px;display:block;flex:none}
+.area{fill:var(--hit);fill-opacity:.38;stroke:var(--hit);stroke-width:calc(var(--u)*2)}.two{fill-opacity:.16}.one{fill:var(--hit);fill-opacity:.12;stroke:var(--hit);stroke-width:calc(var(--u)*1.6);stroke-dasharray:calc(var(--u)*4) calc(var(--u)*4)}.aim{stroke:var(--dim);stroke-width:calc(var(--u)*1.4);stroke-dasharray:calc(var(--u)*3) calc(var(--u)*4);fill:none}.body{fill:var(--body)}.thin{fill:none;stroke:var(--body);stroke-width:calc(var(--u)*2)}.nose{fill:var(--bg)}.you{fill:var(--you);stroke:var(--bg);stroke-width:calc(var(--u)*1.5)}.bar{stroke:var(--dim);stroke-width:calc(var(--u)*2);fill:none}svg text{fill:var(--dim)}
+details{margin:6px 0 14px;max-width:76ch}summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700;color:var(--you)}summary::before{content:"+";width:1.1em}details[open] summary::before{content:"\2212"}details li{margin:6px 0}
+#say{margin-top:36px;padding:18px 20px 22px;background:var(--soft);margin-inline:-20px;scroll-margin-top:0}
+#say h3{margin:0 0 10px}
+.ask{display:grid;gap:6px;margin:0 0 14px}
+.ask>div{display:flex;flex-wrap:wrap;gap:6px}
+.ask button{background:var(--bg);border:1px solid var(--line)}
+.ask button[aria-checked=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.ask button.no[aria-checked=true]{background:var(--acc);color:var(--on);border-color:var(--acc)}
+#text{display:block;width:100%;min-height:190px;resize:vertical;font-size:17px;line-height:1.4;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:10px 12px;margin:6px 0 12px}
+#fin{background:var(--acc);color:var(--on);font-weight:800}
+#go{position:fixed;left:16px;right:16px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:4;background:var(--acc);color:var(--on);font-weight:800;box-shadow:0 2px 12px rgba(0,0,0,.35)}
+#out{width:100%;min-height:120px;font:14px/1.4 ui-monospace,Consolas,monospace}
+@media(min-width:760px){#four{grid-template-columns:repeat(4,minmax(0,1fr));margin:0}}
+@media(min-width:1000px){
+ #app{display:grid;grid-template-columns:236px minmax(0,1fr)}#pick,#go{display:none}
+ nav{display:block;position:sticky;top:0;height:100vh;overflow-y:auto;padding:0 8px 20px 20px;scrollbar-width:thin}
+ nav b{display:block;font-size:15px;color:var(--dim);font-weight:500;padding:14px 10px 2px}
+ nav button{display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px;background:none;text-align:left;padding:0 10px;min-height:40px}
+ nav button[aria-current=true]{background:var(--ink);color:var(--bg)}
+ nav small{color:var(--dim);font-size:14px;white-space:nowrap}nav button[aria-current=true] small{color:inherit}
+ nav button.has small{color:var(--acc);font-weight:700}
+ main{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:0 32px;padding:0 24px 60px 28px}
+ #say{position:sticky;top:0;align-self:start;max-height:100vh;overflow-y:auto;margin:0;border-radius:8px}
+}
+#vers{margin:0 0 10px;opacity:.75}
+#older{margin:0 0 12px;padding:10px 12px;background:var(--soft)}#older p{margin:0 0 8px}
+#enc button{padding:0;background:none;text-decoration:underline;text-underline-offset:3px;color:var(--acc)}#fx.off{display:none}
+#att li.film{flex-wrap:wrap}#att li.film video{flex:1 0 100%;margin:0}#att li.film>div{flex:1 1 200px}
+#send{background:var(--ink);color:var(--bg);font-weight:700}#send2{background:var(--ink);color:var(--bg);font-weight:700}#sent2{margin:8px 0 0}#who{width:11em;padding:6px 10px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit}
+#hello{padding:12px 20px 14px;background:var(--soft)}#hello p{max-width:105ch}#pick{padding-top:12px}#hello b{font-weight:700}
+#outbox{padding:12px 20px}
+</style></head><body>
+<header><h1>Creature review</h1><span id="sum"></span><span id="save" role="status"></span><input id="who" maxlength="60" placeholder="Your name" aria-label="Your name"><button id="send">Send my review</button><button id="copy">Copy my notes</button></header>
+<div id="hello"><p><b>These are the creatures of a game that is still being made. What do you think of them?</b> Choose one, play its film, tap a movement to see it again and again. Then say if it is good, or write what looks wrong or odd. Do as many as you like.</p>
+<p>Your notes are kept in this browser while you work. When you are done, write your name at the top and press <b>Send my review</b>. You can come back later, change something and send it again.</p></div>
+<div id="outbox" hidden><label for="out">Copy this text and send it</label><textarea id="out" readonly></textarea></div>
+<div id="pick"><select id="mobsel" aria-label="Creature"></select><button id="prev">Back</button><button id="next">Next</button></div>
+<div id="app"><nav id="nav" aria-label="Creatures"></nav>
+<main><div id="look">
+<h2 id="name"></h2><p id="news"></p><p id="idea"></p><p id="facts" class="dim"></p>
+
+<details id="bad"><summary></summary><ul></ul></details>
+<section id="enc" hidden><h3>In a fight</h3><p id="encold" class="dim" hidden>This film is a little older: some movements have been improved since. The films below are new.</p><video controls playsinline preload="metadata" aria-label="Film of a whole encounter, from the first sight to the end"></video><button data-w="In a fight" data-k="look">Write about this film</button></section>
+<section id="mov"><h3>How it moves</h3><video id="mv" controls playsinline preload="metadata" aria-label="Film of the movements, from the side and from the front"></video><p id="mvt" class="dim" role="status" hidden></p><div id="moves" role="group" aria-label="Movements"></div><button id="wm">Write about this movement</button></section>
+<section id="run"><h3>Four speeds</h3><p id="runt"></p><div id="runs"></div></section>
+<p id="concept" hidden></p><div id="four" role="img"></div><p id="late" hidden>The pictures could not be loaded. Choose the creature again.</p>
+<section id="height"><h3>Height</h3><button class="pic" aria-label="Height picture, tap to enlarge"><img alt=""></button></section>
+<section id="cols"><h3>Colours</h3><button class="pic" aria-label="Colour pictures, tap to enlarge"><img alt=""></button></section>
+<section id="fam"><h3>The Wicker family together</h3><button class="pic" aria-label="Family picture, tap to enlarge"><img src="family.webp" loading="lazy" alt="Wicker Grub, Kite, Queen and Egg in the three colours"></button></section>
+<section id="fx"><h3>With light and sound</h3><p id="fxt"></p><video controls playsinline loop preload="metadata" aria-label="Film of the attack with its effects"></video><button class="pic" aria-label="Pictures of the attack effects, tap to enlarge"><img alt=""></button></section>
+<section id="fight"><h3>Attacks</h3>
+<details id="how"><summary>How to read the drawings, and the rules for every attack</summary><ul>
+<li>The drawings show each attack from above and to scale. Oval with an arrow: the creature, its front up. Blue dot: a player. Red: the place that is hit. A dashed line: only one player is hit.</li>
+<li>How often an attack comes and how hard it hits can still change. The numbers here are only first values: 100 % is a normal blow, light ones start at 60 %, heavy ones at 160 %.</li>
+<li>How fast a blow lands comes from the movement. Big and heavy blows draw back, hold the pose, then strike in a flash. Every area is shown on the ground until the blow. A heavy one gives time to walk out with a crate, except Shockwave (stand behind cover) and Giant Wave (climb).</li>
+<li>Slow, Burn and Sapped, and push or pull. Hushroot and the Small Fungoid also poison, and Hushroot can stun. Nobody is thrown to the ground, held, or pushed off an edge.</li>
+<li>Flyers climb before a dive or a drop and come down to you for the blow. The rest of the fight a sword can reach them.</li></ul></details>
+<ul id="att"></ul></section>
+</div>
+<section id="say" aria-label="Your notes"><h3 id="sayh">Your notes</h3><p id="vers"></p><div id="older" hidden><p id="oldt"></p><button id="fresh">Start a new note</button></div>
+<div class="ask" role="radiogroup" aria-label="Its look and its movements"><span>Its look and its movements</span><div><button role="radio" data-q="look" data-v="good">It is good</button><button role="radio" class="no" data-q="look" data-v="change">Change something</button></div></div>
+<div class="ask" id="askatt" role="radiogroup" aria-label="Its attacks"><span>Its attacks</span><div><button role="radio" data-q="attacks" data-v="good">They are good</button><button role="radio" class="no" data-q="attacks" data-v="change">Change something</button></div></div>
+<label for="text">What should be different, or anything else</label><textarea id="text" maxlength="6000"></textarea>
+<button id="fin">Next creature</button> <button id="send2">Send my review</button><p id="sent2" role="status"></p>
+
+</section></main></div>
+<button id="go">Write a note</button>
+<script src="mobs.js?v=20270101"></script>
+<script src="clips.js?v=20270101"></script>
+<script>
+{
+const $=i=>document.getElementById(i),el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const slug=s=>'mob-'+s.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+const GROUPS=[['new','Start with these'],['boss','Bosses'],['elite','Elites and Epics'],['other','All the others']],all=GROUPS.flatMap(([g])=>MOBS.filter(m=>m.g===g));
+const PIC={};self.take=(n,x)=>{PIC[n]=x;if(mob?.n===n)pictures()};
+const P={},mine=n=>P[n]??={look:'',attacks:'',text:''};let mob=null,ready=false;      // notes: P[creature]={look,attacks,text}
+
+/* which version a note is about: the first change on a newer version puts the old answer away in past */
+const was={},copy=p=>({look:p.look,attacks:p.attacks,text:p.text,v:p.v||0}),blank=p=>!p.look&&!p.attacks&&!String(p.text||'').trim();
+function dated(n){const p=mine(n),m=all.find(m=>m.n===n),o=was[n];if(o&&!blank(o)&&o.v!==m.v)p.past=[...(p.past||[]),o].slice(-12);p.v=m.v;was[n]=copy(p);if(mob===m)about()}
+function about(){const p=mine(mob.n),old=!blank(p)&&(p.v||0)!==mob.v;$('vers').textContent=`This is version ${mob.v}, ${mob.vd}`;$('older').hidden=!old;if(old)$('oldt').textContent=`Your note is about ${p.v?'version '+p.v:'an earlier version'}. If you change it, it counts for version ${mob.v}.`}
+
+/* saving: only in this browser */
+const state=(t,bad)=>{$('sent2').textContent=t;$('save').textContent=t;$('save').classList.toggle('bad',!!bad)};
+const stored=()=>{const o={},v=x=>x==='good'||x==='change'?x:'';for(const [n,d] of Object.entries(JSON.parse(localStorage.getItem('creature-notes')||'{}')||{}))if(d&&(all.some(m=>m.n===n)||/^Red Golem( Elite| Boss)?$/.test(n)))o[n]={look:v(d.look),attacks:v(d.attacks),fx:v(d.fx),text:String(d.text||''),v:+d.v||0,past:Array.isArray(d.past)?d.past:[]};return o};
+function changed(n){paint();try{const o=stored();o[n]=mine(n);localStorage.setItem('creature-notes',JSON.stringify(o));state('Saved in this browser')}catch{state('Cannot save here. Copy your notes before you leave',1)}}
+function begin(){try{Object.assign(P,stored());for(const n in P)was[n]=copy(P[n]);state(all.some(m=>mark(m.n))?'Your notes are here':'')}catch{state('Cannot save here. Copy your notes before you leave',1)}ready=true;fill();paint()}
+const said=x=>x==='good'?'good':x==='change'?'change something':'no answer';
+function asText(){const r=all.filter(m=>mark(m.n));return r.length?`Creature review, notes on ${r.length} of ${all.length} creatures\n\n`+r.map(m=>{const p=mine(m.n);return `${m.n}, ${p.v?'version '+p.v:'an earlier version'}${p.v===m.v?' ('+m.vd+')':' (now version '+m.v+', '+m.vd+')'}\nLook and movements: ${said(p.look)}${m.at.length?`\nAttacks: ${said(p.attacks)}`:''}${p.text.trim()?'\n'+p.text.trim():''}`}).join('\n\n')+'\n':''}
+
+/* drawing */
+const mark=n=>{const p=mine(n),m=MOBS.find(m=>m.n===n);if(p.look==='change'||p.attacks==='change'||m?.step2&&p.fx==='change'||p.text.trim())return 'Note';if(p.look==='good'&&(p.attacks==='good'||!m?.at.length))return m?.step2&&p.fx!=='good'?'Step 2':'Good';return p.look||p.attacks?'Half':''};
+function paint(){
+  const k=all.map(m=>mark(m.n));$('sum').textContent=`${k.filter(x=>x==='Good'||x==='Step 2'||x==='Note').length} of ${all.length} creatures answered, ${k.filter(x=>x==='Note').length} with a note`;
+  if(!$('mobsel').options.length)for(const [g,t] of GROUPS){const o=el('optgroup',{label:t});$('nav').append(el('b',{textContent:t}));for(const m of all.filter(m=>m.g===g)){$('nav').append(el('button',{onclick:()=>open(m.n)},el('span',{textContent:m.n}),el('small')));o.append(el('option',{value:m.n}))}$('mobsel').append(o)}
+  const b=$('nav').querySelectorAll('button');all.forEach((m,i)=>{b[i].lastChild.textContent=k[i];b[i].classList.toggle('has',k[i]==='Note');b[i].setAttribute('aria-current',mob===m);$('mobsel').options[i].textContent=m.n+(k[i]?` (${k[i]})`:'')});
+  if(!mob)return;$('mobsel').value=mob.n;const p=mine(mob.n);for(const q of document.querySelectorAll('[data-q]')){q.disabled=!ready;q.setAttribute('aria-checked',p[q.dataset.q]===q.dataset.v)}$('text').disabled=!ready}
+function fill(){if(mob){about();const t=mine(mob.n).text;if($('text').value!==t)$('text').value=t}}
+function write(about,q='attacks'){if(!ready)return;const t=$('text'),v=t.value.replace(/\s+$/,'');t.value=(v?v+'\n':'')+about+': ';mine(mob.n).text=t.value;mine(mob.n)[q]='change';dated(mob.n);changed(mob.n);$('say').scrollIntoView({block:'nearest'});t.focus();t.setSelectionRange(t.value.length,t.value.length);t.scrollTop=t.scrollHeight}
+function pictures(){const m=mob,p=PIC[m.n];$('late').hidden=true;
+  $('four').replaceChildren(...[0,1,2,3].map(i=>{const e=el('i');if(p)e.style.backgroundImage=`url("${p.model}")`;e.style.backgroundPosition=i*100/3+'% 0';return e}));
+  $('four').hidden=!m.mv.length;$('concept').hidden=!p?.concept;$('concept').textContent=p?.concept||'';if(!m.mv.length){for(const id of ['height','cols','fx'])$(id).hidden=true;return}
+  $('height').hidden=!p;$('cols').hidden=!p?.colours;const f=$('fx').querySelector('.pic');f.hidden=!p?.fx;$('fx').hidden=!m.fx&&!p?.fx;if(p?.fx){f.firstChild.src=p.fx;f.firstChild.alt=`The attacks of ${m.n} with their effects`}if(!p)return;const h=$('height').querySelector('img'),c=$('cols').querySelector('img');h.src=p.height;h.alt=`${m.n} beside a person of 1.80 m`;if(p.colours){c.src=p.colours;c.alt=`The colours of ${m.n}`}}
+function open(n,top=true){
+  mob=all.find(m=>m.n===n)||all[0];const m=mob,s=slug(m.n);
+  $('name').textContent=m.n;$('news').textContent=m.new;$('news').hidden=!m.new;$('idea').textContent=m.idea;$('facts').textContent=!m.mv.length?'There is no model yet. Its size is not decided, and its attack numbers are only first values.':`${m.h} m tall. ${m.move[0].toUpperCase()+m.move.slice(1)}. ${m.temper[0].toUpperCase()+m.temper.slice(1)}.`;
+  $('four').style.background=m.bg;$('four').setAttribute('aria-label',m.n+' from four sides');
+  for(const b of document.querySelectorAll('.pic'))b.classList.remove('big');
+  first(m);pictures();if(!PIC[m.n]){const c=el('script',{src:`mobs/${s}.js?v=${m.v}`});c.onerror=()=>{c.remove();if(mob===m)$('late').hidden=false};document.head.append(c)}
+  $('bad').hidden=!m.bad;$('bad').open=false;if(m.bad){$('bad').firstChild.textContent=m.bad.length===1?'1 small fault that is already known':m.bad.length+' small faults that are already known';$('bad').lastChild.replaceChildren(...m.bad.map(t=>el('li',{textContent:t})))}
+  runs(m);$('fam').hidden=!m.n.startsWith('Wicker ');$('fight').hidden=$('askatt').hidden=!m.at.length;if($('askfx'))$('askfx').hidden=!m.step2;
+  $('att').innerHTML=m.at.map(a=>a.svg||'').map(v=>`<li>${v}<div></div></li>`).join('');
+  m.at.forEach((a,i)=>{const d=$('att').children[i].lastChild,p=el('p',{},a.see+' ');if(a.avoid)p.append(el('span',{className:'way',textContent:a.avoid}));d.append(el('h4',{textContent:a.title}),p,el('p',{className:'facts'},...a.facts.map((f,j)=>el(j?'span':'b',{textContent:f,className:!j&&a.heavy?'heavy':''}))),el('p',{className:'size',textContent:(a.move?a.move[0].toUpperCase()+a.move.slice(1)+'. ':'')+a.size}),el('button',{textContent:'Write about this one',onclick:()=>write(a.title)}))});
+  clips(m,s);
+  const lk=document.querySelector('[data-q="look"]').closest('.ask');lk.firstElementChild.textContent=m.mv.length?'Its look and its movements':'Its planned look';
+  const v=$('fx').querySelector('video');v.pause();v.hidden=!m.fx;if(m.fx)v.src=`fx/${s}.mp4`;else v.removeAttribute('src');$('fxt').textContent=m.fx||'The main moment of each attack, as it should look in the game.';
+  $('sayh').textContent='Your notes on '+m.n;fill();paint();history.replaceState(null,'','#'+s);if(top)scrollTo(0,0);$('nav').querySelector('[aria-current=true]')?.scrollIntoView({block:'nearest'})}
+function clips(m,s){if(!self.CLIPS)return;const e=$('enc').querySelector('video');e.pause();$('enc').hidden=!CLIPS.enc[m.n];if(CLIPS.enc[m.n]){e.src=`encounter/${s}.mp4`;$('encold').hidden=CLIPS.enc[m.n]!=='old'}else e.removeAttribute('src');
+  $('fx').classList.add('off');m.at.forEach((a,i)=>{if(!CLIPS.at[m.n]?.includes(a.c))return;const d=$('att').children[i];d.classList.add('film');d.prepend(el('video',{controls:true,playsInline:true,loop:true,preload:'metadata',src:`attack/${s}-${a.c.toLowerCase()}.mp4?v=${m.v}#t=0.1`,ariaLabel:'Film of '+a.title}))})}
+$('enc').querySelector('button').onclick=()=>{$('enc').querySelector('video').pause();write('In a fight','look')};
+document.addEventListener('play',e=>{for(const v of document.querySelectorAll('video'))if(v!==e.target)v.pause()},true);
+/* the film of the movements: loaded whole, so that every jump works; a chosen movement repeats */
+const mv=$('mv'),nice=c=>c.replace(/_/g,' ').replace(/([a-z])([A-Z0-9])/g,'$1 $2').replace(/ [A-Z][a-z]/g,t=>t.toLowerCase());let one=null,which='',loaded='',url='',turn=0,row=null;
+const GO=/^(Creep|Crawl|Walk|Trot|Run|Sprint|Swim|SwimSlow|SwimFast|FlySlow|Fly|FlyFast|Glide|Patrol|Climb|FlyUp|FlyDown)$/,going=m=>m.mv.filter(x=>GO.test(x[0]));
+const goes=m=>{const h=r=>going(m).some(x=>r.test(x[0])),w=[h(/^(Creep|Crawl|Walk)$/)&&'Walking',h(/^(Trot|Run|Sprint)$/)&&'running',h(/^Swim/)&&'swimming',h(/^(Fly|FlyFast|FlySlow)$/)&&'flying'].filter(Boolean),t=w.length>1?w.slice(0,-1).join(', ')+' and '+w.at(-1):w[0]||'Moving';return t[0].toUpperCase()+t.slice(1)};
+async function film(ways){const m=mob,f=`film/${slug(m.n)}${ways?'-ways':''}.mp4`;const my=++turn;which=f;if(loaded===f)return true;mv.pause();loaded='';mv.removeAttribute('src');mv.load();if(url)URL.revokeObjectURL(url);url='';$('mvt').hidden=false;$('mvt').textContent='Loading the film';
+  let src=f+'?v='+m.v;try{const a=await fetch(src);if(!a.ok)throw 0;const b=await a.blob();if(turn!==my)return false;src=url=URL.createObjectURL(b)}catch{if(turn!==my)return false}
+  mv.src=src;const ok=await new Promise(r=>{mv.onloadedmetadata=()=>r(true);mv.onerror=()=>r(false)});if(turn!==my)return false;loaded=ok?f:'';$('mvt').hidden=ok;if(!ok)$('mvt').textContent='The film could not be loaded. Choose the creature again.';return ok}
+const now=()=>one||(which.endsWith('-ways.mp4')?null:mob.mv.find(x=>mv.currentTime>=x[1]-.01&&mv.currentTime<x[2]-.01));
+function lit(){const c=now(),b=$('moves').children;for(const x of b)x.setAttribute('aria-pressed',x.dataset.c===(which.endsWith('-ways.mp4')?'ways':row?'go':one?one[0]:'all'));$('wm').textContent='Write about '+(which.endsWith('-ways.mp4')?'the steps to all sides':c?'"'+nice(c[0])+'"':'the movements')}
+async function show(c){one=row=null;const ways=c==='ways';if(!await film(ways))return;if(c==='go')row=going(mob);one=row?row[0]:mob.mv.find(x=>x[0]===c)||null;mv.loop=!one;mv.currentTime=one?one[1]+.001:0;lit();mv.play().catch(()=>{})}
+const again=()=>{if(one&&!mv.paused&&!mv.seeking&&mv.currentTime>=one[2]-.02){if(row)one=row[(row.indexOf(one)+1)%row.length];mv.currentTime=one[1]+.001}};(function tick(){again();requestAnimationFrame(tick)})();
+mv.addEventListener('ended',()=>{if(one){if(row)one=row[(row.indexOf(one)+1)%row.length];mv.currentTime=one[1]+.001;mv.play().catch(()=>{})}});
+mv.addEventListener('seeking',()=>{if(one&&(mv.currentTime<one[1]-.1||mv.currentTime>one[2]+.1)){one=row=null;mv.loop=true;lit()}});mv.addEventListener('timeupdate',()=>{again();lit()});
+async function first(m){$('mov').hidden=!m.mv.length;if(!m.mv.length){++turn;one=row=null;which=loaded='';mv.pause();mv.removeAttribute('src');mv.load();if(url)URL.revokeObjectURL(url);url='';$('moves').replaceChildren();$('mvt').hidden=true;return}
+$('moves').replaceChildren(el('button',{textContent:goes(m),hidden:!going(m).length,onclick:()=>show('go')}),el('button',{textContent:'All',onclick:()=>show('all')}),...m.mv.map(x=>el('button',{textContent:nice(x[0]),onclick:()=>show(x[0])})),...(m.ways?[el('button',{textContent:'Steps to all sides',onclick:()=>show('ways')})]:[]));['go','all',...m.mv.map(x=>x[0]),'ways'].forEach((c,i)=>{const b=$('moves').children[i];if(b)b.dataset.c=c});
+  one=row=null;lit();if(await film(false)&&mob===m){row=going(m).length?going(m):null;one=row?row[0]:null;const i=one||m.mv.find(x=>x[0]==='Idle');mv.loop=!one;mv.currentTime=i?i[1]+.001:.001;lit()}}
+$('wm').onclick=()=>{mv.pause();write($('wm').textContent.replace('Write about ','').replace(/"/g,'').replace(/^./,t=>t.toUpperCase()),'look')};
+/* the four steps of a walking creature and the speed each was made for; a button plays it in the film above */
+function runs(m){$('run').hidden=!m.run;if(!m.run)return;
+  $('runt').textContent=`The game picks the step that fits how fast it is moving.${m.run.e?' It is as fast as the small one, with slower and heavier steps.':''} Tap one to see it.`;
+  $('runs').replaceChildren(...m.run.v.map(([c,v])=>el('button',{textContent:`${c} ${v} m/s`,onclick:()=>{show(c);mv.scrollIntoView({block:'center',behavior:'smooth'})}})))}
+const step=k=>open(all[(all.indexOf(mob)+k+all.length)%all.length].n);
+for(const b of document.querySelectorAll('.pic'))b.onclick=()=>b.classList.toggle('big');
+for(const b of document.querySelectorAll('[data-q]'))b.onclick=()=>{const p=mine(mob.n),q=b.dataset.q;p[q]=p[q]===b.dataset.v?'':b.dataset.v;dated(mob.n);changed(mob.n)};
+$('text').oninput=()=>{mine(mob.n).text=$('text').value;dated(mob.n);changed(mob.n)};
+$('fresh').onclick=()=>{const p=mine(mob.n);p.look=p.attacks=p.text='';if('fx' in p)p.fx='';dated(mob.n);changed(mob.n);fill();$('text').focus()};
+$('mobsel').onchange=e=>open(e.target.value);$('prev').onclick=()=>step(-1);$('next').onclick=$('fin').onclick=()=>step(1);
+$('go').onclick=()=>{$('say').scrollIntoView({block:'start'});if(ready)$('text').focus({preventScroll:true})};
+const STEP2=["Marine Leviathan", "Wicker Egg", "Wicker Queen"],SEND={"to": "https://docs.google.com/forms/d/e/1FAIpQLSfec8xEcAsb0DRiVb9PgElWzgtZa4h5HGH-q_gpxRf99XqK0Q/formResponse", "name": "entry.2120879255", "creature": "entry.1274889556", "version": "entry.201067110", "look": "entry.1051088001", "attacks": "entry.1488169695", "note": "entry.2021859304"};
+/* one line in the list of reviews for each creature that was answered or changed since the last time */
+try{$('who').value=localStorage.getItem('creature-who')||''}catch{}
+let sent={};try{sent=JSON.parse(localStorage.getItem('creature-sent')||'{}')||{}}catch{}
+const key=(w,p)=>JSON.stringify([w,p.v,p.look,p.attacks,p.text.trim(),p.fx||'']);
+/* the owner's own link ends in ?me=<code>: the code goes along with the name, so nobody else can answer as the owner. #load=<text> brings answers given on another page */
+let ME='';try{const c=new URLSearchParams(location.search).get('me');if(c)localStorage.setItem('creature-me',c);ME=localStorage.getItem('creature-me')||''}catch{}
+if(ME){if(!$('who').value)$('who').value='Owner';for(const m of all)m.step2=STEP2.includes(m.n);
+  $('askatt').insertAdjacentHTML('afterend','<div class="ask" id="askfx" role="radiogroup" aria-label="Its effects and sounds"><span>Its effects and sounds</span><div><button role="radio" data-q="fx" data-v="good">They are good</button><button role="radio" class="no" data-q="fx" data-v="change">Change something</button></div></div>');
+  for(const b of document.querySelectorAll('#askfx [data-q]'))b.onclick=()=>{const p=mine(mob.n);p.fx=p.fx===b.dataset.v?'':b.dataset.v;dated(mob.n);changed(mob.n)}}
+if(location.hash.startsWith('#load=')){try{const o=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(location.hash.slice(6).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)))),h=JSON.parse(localStorage.getItem('creature-notes')||'{}')||{};
+  for(const [n,p] of Object.entries(o))if(!h[n]&&all.some(m=>m.n===n)){h[n]=p;sent[n]=key($('who').value.trim(),{...p,text:String(p.text||'')})}
+  localStorage.setItem('creature-notes',JSON.stringify(h));localStorage.setItem('creature-sent',JSON.stringify(sent))}catch{}}
+if(location.search||location.hash.startsWith('#load='))history.replaceState(null,'',location.pathname+(location.hash.startsWith('#load=')?'':location.hash));
+$('send').onclick=async()=>{const w=$('who').value.trim(),any=all.filter(m=>mark(m.n));if(!any.length){state('Nothing to send yet',1);return}if(!w){state('Write your name first',1);$('who').focus();return}
+  try{localStorage.setItem('creature-who',w)}catch{}
+  const r=any.filter(m=>sent[m.n]!==key(w,mine(m.n)));if(!r.length){state('Everything is already sent. Thank you!');return}
+  const b=$('send');b.disabled=true;let k=0;
+  try{for(const m of r){state(`Sending ${k+1} of ${r.length}`);const p=mine(m.n),was=key(w,p),d=new URLSearchParams();for(const [f,x] of [['name',ME?`${w} [${ME}]`:w],['creature',m.n],['version',p.v?`${p.v}${p.v===m.v?' ('+m.vd+')':''}`:'earlier'],['look',said(p.look)],['attacks',(m.at.length?said(p.attacks):'has none')+(p.fx?`; effects and sounds: ${said(p.fx)}`:'')],['note',p.text.trim()||'-']])d.set(SEND[f],x);
+      await fetch(SEND.to,{method:'POST',mode:'no-cors',body:d});sent[m.n]=was;k++;try{localStorage.setItem('creature-sent',JSON.stringify(sent))}catch{}}
+    state(`Sent, ${k} creature${k>1?'s':''}. Thank you!`)}catch{state(`Sent ${k} of ${r.length}. Check your internet and press Send again`,1)}finally{b.disabled=false}};
+$('send2').onclick=()=>$('send').click();
+$('copy').onclick=async()=>{const t=asText();if(!t){state('Nothing to copy yet',1);return}try{await navigator.clipboard.writeText(t);$('outbox').hidden=true;state('Copied. Now paste it in a message')}catch{$('outbox').hidden=false;$('out').value=t;$('out').focus();$('out').select();state('Copy the text below')}};
+const linked=()=>all.find(m=>'#'+slug(m.n)===location.hash.replace(/^#mob-red-golem/,'#mob-blue-golem'));
+addEventListener('hashchange',()=>{const m=linked();if(m&&m!==mob)open(m.n)});
+const seen=new IntersectionObserver(e=>$('go').hidden=e[0].isIntersecting);seen.observe($('say'));
+paint();open((linked()||all[0]).n,false);begin();
+}
+</script></body></html>
